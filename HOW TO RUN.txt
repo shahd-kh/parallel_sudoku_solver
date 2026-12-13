@@ -1,0 +1,48 @@
+Parallel Sudoku Solver - How to build and run
+=============================================
+
+Requirements
+- JDK 17 or newer (we used JDK 25) and a terminal (PowerShell on Windows).
+- No external libraries are needed.
+
+Project layout
+- src/sudoku/...   Java source code (model, io, solver, experiment, gui, test)
+- puzzles/puzzles.txt   the test puzzles (easy, medium, hard, unsolvable, multi-solution)
+
+IMPORTANT: run all commands from the project folder that contains "src" and "puzzles".
+
+1) Build (PowerShell)
+    mkdir out
+    javac -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+
+   (Linux / macOS)
+    mkdir -p out
+    javac -d out $(find src -name "*.java")
+
+2) Run all automatic tests (expected: ALL CHECKS PASSED)
+    java -cp out sudoku.test.RunAllChecks
+
+3) Demo - solves one puzzle with the sequential and the parallel solver and prints the times
+    java -cp out sudoku.experiment.SudokuDemo hard_1
+   Optional arguments: [puzzle label] [forkDepth] [threads]
+   Example: java -cp out sudoku.experiment.SudokuDemo hard_1 2 4
+
+4) Performance comparison (sequential vs parallel, writes results.csv)
+    java -cp out sudoku.experiment.SudokuExperiment 100 2
+   Arguments: [runs per puzzle] [forkDepth]
+
+5) Threshold tuning (tries forkDepth 0-6 and several thread counts, writes tuning.csv)
+    java -cp out sudoku.experiment.Tuner hard_1 20
+   Arguments: [puzzle label] [runs]
+
+6) Bonus - GUI (Java Swing): choose a puzzle, choose the solver, press Solve.
+   "New random puzzle" uses our puzzle generator (every generated puzzle has exactly one solution).
+    java -cp out sudoku.gui.SudokuFrame
+
+Bonus features implemented
+- GUI (Java Swing) that shows a puzzle and solves it with the sequential or the parallel solver.
+- Puzzle generator (PuzzleGenerator) with a guaranteed unique solution.
+
+Notes
+- Results in the report were measured on Windows, Java 25, 20 logical cores.
+- Default forkDepth for the parallel solver is 2 (chosen with the Tuner).
