@@ -1,0 +1,22 @@
+# puzzles/puzzles.txt  --  Parallel Sudoku Solver (Project 5), Part 5 test data
+#
+# Format:  label,81 characters
+#   '0' or '.'  = empty cell
+#   Lines starting with '#' and blank lines are ignored.
+#   The label must start with its category: easy_  medium_  hard_  unsolvable_  multi_
+#
+# Every easy_/medium_/hard_ puzzle below was checked to have EXACTLY ONE solution
+# (countSolutions(puzzle, 2) == 1) with a separate brute-force counter.
+# unsolvable_1 has valid, non-clashing givens but no solution at all.
+# multi_1 is almost empty, so it has many solutions; any valid answer is accepted.
+
+# label,81 cells   (0 = empty)
+easy_1,530070000600195000098000060800060003400803001700020006060000280000419005000080079
+easy_2,003020600900305001001806400008102900700000008006708200002609500800203009005010300
+medium_1,000000907000420180000705026100904000050000040000507009920108000034059000507000000
+hard_1,800000000003600000070090200050007000000045700000100030001000068008500010090000400
+hard_2,400000805030000000000700000020000060000080400000010000000603070500200000104000000
+# Valid givens but impossible: cell (0,8) needs a 9, yet a 9 already sits below it in the same column.
+unsolvable_1,123456780000000009000000000000000000000000000000000000000000000000000000000000000
+# Almost empty: many solutions. Any valid answer is acceptable.
+multi_1,123456789000000000000000000000000000000000000000000000000000000000000000000000000
